@@ -1,0 +1,27 @@
+# Maamer Project: Yafeh Sha'ah Achas
+
+A website for learning the Mitteler Rebbe's maamar *Yafeh Sha'ah Achas*, following a series of classes by Rabbi YY Jacobson on [TheYeshiva.net](https://www.theyeshiva.net/).
+
+**Open the site: https://roovyshapiro.github.io/maamer-project/**
+
+It has:
+
+- the full maamar in Hebrew with nekudos and in English
+- a page for each class, with each passage of the maamar followed by its explanation, summarized from the class, and the sources quoted
+- the recording of each class, to watch or listen to
+- a PDF of each write-up, to download and print
+- a scan of the original printed maamar, to check the text against
+
+## AI DISCLAIMER
+
+The Hebrew text of the maamar, the nekudos, the English translation and the class summaries were made with the help of AI. Sources were found through [bereishes.com](https://bereishes.com/), [chabad.ai](https://chabad.ai/), [Sefaria](https://www.sefaria.org/), [chabad.org](https://www.chabad.org/) and [chabadlibrary.org](https://chabadlibrary.org/). There may be mistakes, so please check everything here against the original printed maamar, the sources and the classes themselves before relying on it or quoting it.
+
+## Draft for review
+
+This is not an official production of TheYeshiva.net. Rabbi YY Jacobson has not yet reviewed it or authorized it to be shared publicly.
+
+## How it is built
+
+`py build.py` reads `content/`, `pdfs/`, `assets/` and `yafeh-shaah-achas-classes.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and nothing else. Files in `docs/` are generated, so don't edit them by hand.
+
+The fonts are EB Garamond (SIL Open Font License) and Frank Ruehl CLM (GNU General Public License, version 2). Their licenses are in `assets/fonts/`.

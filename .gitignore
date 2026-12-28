@@ -1,0 +1,12 @@
+# Only what the site needs is uploaded. Everything else stays on this computer.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/build.py
+!/yafeh-shaah-achas-classes.json
+!/assets/
+!/content/
+!/pdfs/
+!/docs/
+__pycache__/
