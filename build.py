@@ -32,6 +32,8 @@ FIRST_VERSION_CLASS = 13
 SECOND_VERSION_CLASS = 19
 SECOND_VERSION_MARK = "[Second version:]"
 LAST_SECTION_MARK = "[The last section:]"
+# These classes read the whole maamar again, so the maamar page leaves their text out.
+REVIEW_CLASSES = {20, 21}
 
 TOP_FIELDS = {
     "title_he", "title_en", "subtitle", "footer", "file_name", "intro",
@@ -365,10 +367,20 @@ def split_class_19(entries):
 def maamar_page(pages):
     """The full maamar, joined in order from every write-up."""
     parts, second_version, second_page, first_page = [], None, None, None
+    seen = set()
     for page in pages:
         if not page["data"]:
             continue
         entries = [entry for passage in page["data"]["passages"] for entry in passage["maamar"]]
+        if REVIEW_CLASSES & set(page["numbers"]):
+            for entry in entries:
+                if entry["he"] not in seen:
+                    raise BuildError(
+                        f"{page['label']} is a review, but it has a maamar entry that is not in the "
+                        f"earlier write-ups. Its English begins: {entry['en'][:60]}"
+                    )
+            continue
+        seen.update(entry["he"] for entry in entries)
         anchor = page["file"].removesuffix(".html")
         note = ""
         if SECOND_VERSION_CLASS in page["numbers"]:
@@ -441,7 +453,7 @@ def welcome_page(pages):
 <h2>The maamar</h2>
 <p>The Mishnah says that one hour of teshuvah and good deeds in this world is better than all the life of the World to Come (Avos 4:17). The Mitteler Rebbe, Rabbi DovBer, the second Rebbe of Chabad, opens this maamar with that line. To explain it, he reads Amalek and the seven nations of Canaan as forces inside a person. He asks what we are really looking for when we can't let go of something, and how that can heal.</p>
 <h2>The classes</h2>
-<p>Rabbi YY Jacobson is teaching the maamar in a series of classes on {new_tab("https://www.theyeshiva.net/", "TheYeshiva.net")}, which began in November 2026. This site goes along with them, so that you can learn the text itself, review a class, or catch up on one you missed.</p>
+<p>Rabbi YY Jacobson taught the maamar in a series of classes on {new_tab("https://www.theyeshiva.net/", "TheYeshiva.net")} in November and December 2026. The last two, {link("class-20.html", "Class 20")} and {link("class-21.html", "Class 21")}, go through the whole maamar again. This site goes along with them, so that you can learn the text itself, review a class, or catch up on one you missed.</p>
 <h2>What is here</h2>
 <ul>
 <li><strong>{link("maamar.html", "The full maamar")}</strong>, in Hebrew with nekudos and in English. You can show both, or only one.</li>
