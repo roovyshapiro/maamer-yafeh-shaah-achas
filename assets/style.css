@@ -137,6 +137,25 @@ p { margin: 0 0 0.7rem; }
 .reference { color: var(--soft); font-weight: 600; font-size: 0.92rem; margin: 0; }
 .box .he { font-size: 1.22em; }
 
+/* Links to Sefaria, and the preview that assets/sources.js shows */
+.sefaria { text-decoration-color: var(--olive); }
+#source-preview {
+  position: absolute;
+  z-index: 2;
+  width: min(30rem, 100vw - 16px);
+  background: #fff;
+  border: 1px solid var(--olive);
+  border-radius: 3px;
+  box-shadow: 0 0.3rem 1rem rgb(31 31 31 / 0.18);
+  padding: 0.6rem 0.9rem;
+}
+#source-preview p { margin: 0; }
+.preview-title { font-weight: 600; }
+#source-preview .he, .preview-en { max-height: 9.5rem; overflow-y: auto; white-space: pre-line; scrollbar-width: thin; }
+#source-preview .he { font-size: 1.15em; margin: 0.2rem 0 0.5rem; }
+.preview-en { font-size: 0.92rem; margin-bottom: 0.5rem; }
+#source-preview mark { background: var(--cream); color: inherit; box-shadow: 0 0 0 0.12em var(--cream); }
+
 table { width: 100%; border-collapse: collapse; margin: 0.6rem 0 1.4rem; font-size: 0.95rem; line-height: 1.35; }
 th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.8rem 0.4rem 0; border-bottom: 1px solid var(--line); }
 thead th { border-bottom-color: #444; }
@@ -323,7 +342,8 @@ main:has(#view-en:checked) .full-text .pair > .he { display: none; }
   @page { margin: 0.75in; }
   html { font-size: 11pt; }
   body { display: block; }
-  .skip, .site-bar, #menu, .js #menu, .js #menu.open, .links .button, .download, .steps, .view, .players, .js .players, .player, .report, #report, .contact { display: none; }
+  .skip, .site-bar, #menu, .js #menu, .js #menu.open, .links .button, .download, .steps, .view, .players, .js .players, .player, .report, #report, .contact, #source-preview { display: none; }
+  .sefaria { text-decoration: none; }
   main { max-width: none; padding: 0; }
   .maamar { margin: 1rem 0; padding: 0.7rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pair, tr, h2, h3 { break-inside: avoid; }

@@ -22,6 +22,7 @@ PDFS = ROOT / "pdfs"
 ASSETS = ROOT / "assets"
 DOCS = ROOT / "docs"
 LINKS_FILE = ROOT / "yafeh-shaah-achas-classes.json"
+SOURCES_FILE = ROOT / "sefaria-links.json"
 
 SITE_NAME = "Yafeh Sha'ah Achas"
 PRINTED_IN = "Maamarei Admur HaEmtzai, Kuntreisim, pp. 241-256"
@@ -107,6 +108,33 @@ def check_write_up(name, data):
         raise BuildError(f"{name}: there is no PDF named '{data['file_name']}' in pdfs/")
 
 
+def load_sources():
+    """The Sefaria address of each source, from sefaria-links.json."""
+    sources = read_json(SOURCES_FILE)
+    for label, items in sources.items():
+        for item in items:
+            check_fields(f"{SOURCES_FILE.name}, '{label}'", item, {"text", "url"}, {"classes"})
+            if not item["url"].startswith("https://www.sefaria.org/"):
+                raise BuildError(f"{SOURCES_FILE.name}, '{label}': '{item['url']}' is not a Sefaria address")
+    return sources
+
+
+def page_sources(page, sources):
+    """The Sefaria links for one page. "classes" is for a source that means a different place in each class."""
+    name = page["file"].removeprefix("class-").removesuffix(".html")
+    found = {}
+    for passage in page["data"]["passages"]:
+        labels = [entry["source"] for entry in passage["maamar"] if entry.get("source")]
+        labels += [block[1] for block in passage["explain"] if block[0] == "box"]
+        for label in labels:
+            items = sources.get(label)
+            here = [item for item in items or [] if name in item.get("classes", [name])]
+            if items is None or (items and not here):
+                print(f"{page['label']}: '{label}' is not in {SOURCES_FILE.name}, so it has no link")
+            found[label] = here
+    return found
+
+
 def load_pages():
     """One page per write-up, plus one for each class that has no write-up."""
     if not (PDFS / ORIGINAL_PDF).is_file():
@@ -136,11 +164,13 @@ def load_pages():
 
     pages += [{"numbers": [n], "data": None} for n in classes if n not in covered]
     pages.sort(key=lambda page: page["numbers"][0])
+    sources = load_sources()
     for page in pages:
         numbers = page["numbers"]
         page["classes"] = [classes[n] for n in numbers]
         page["file"] = f"class-{'-'.join(map(str, numbers))}.html"
         page["label"] = ("Class " if len(numbers) == 1 else "Classes ") + " and ".join(map(str, numbers))
+        page["sources"] = page_sources(page, sources) if page["data"] else {}
     return pages
 
 
@@ -165,8 +195,19 @@ def link(page_file, label, attributes=""):
     return f'<a href="{page_file}"{attributes}>{label}</a>'
 
 
-def maamar_entry(entry):
-    source = f'\n<p class="source">{text(entry["source"])}</p>' if entry.get("source") else ""
+def source_html(label, sources):
+    """A source line, with each part that is on Sefaria as a link. assets/sources.js adds the previews."""
+    done, rest = "", label
+    for item in sources.get(label, []):
+        before, found, rest = rest.partition(item["text"])
+        if not found:
+            raise BuildError(f"{SOURCES_FILE.name}: '{item['text']}' is not in the source line '{label}'")
+        done += text(before) + new_tab(item["url"], text(found), ' class="sefaria"')
+    return done + text(rest)
+
+
+def maamar_entry(entry, sources):
+    source = f'\n<p class="source">{source_html(entry["source"], sources)}</p>' if entry.get("source") else ""
     return (
         f'<div class="pair">\n{hebrew(entry["he"])}\n'
         f'<div class="en"><p>{text(entry["en"])}</p>{source}</div>\n</div>'
@@ -188,7 +229,7 @@ def chart(rows):
     )
 
 
-def block_html(block):
+def block_html(block, sources):
     kind, *parts = block
     if kind == "h":
         return f"<h2>{text(parts[0])}</h2>"
@@ -201,7 +242,7 @@ def block_html(block):
     if kind == "box":
         reference, he, en = parts
         return (
-            f'<blockquote class="box">\n<p class="reference">{text(reference)}</p>\n'
+            f'<blockquote class="box">\n<p class="reference">{source_html(reference, sources)}</p>\n'
             f'<div class="pair">\n{hebrew(he)}\n<div class="en"><p>{text(en)}</p></div>\n</div>\n</blockquote>'
         )
     if kind == "chart":
@@ -209,11 +250,11 @@ def block_html(block):
     raise BuildError(f"Unknown block type '{kind}'")
 
 
-def passage_html(number, passage):
+def passage_html(number, passage, sources):
     maamar = ""
     if passage["maamar"]:
-        maamar = '<div class="maamar">\n' + "\n".join(map(maamar_entry, passage["maamar"])) + "\n</div>\n"
-    explain = "\n".join(map(block_html, passage["explain"]))
+        maamar = '<div class="maamar">\n' + "\n".join(maamar_entry(entry, sources) for entry in passage["maamar"]) + "\n</div>\n"
+    explain = "\n".join(block_html(block, sources) for block in passage["explain"])
     return f'<section class="passage" id="p{number}">\n{maamar}<div class="explain">\n{explain}\n</div>\n</section>'
 
 
@@ -308,6 +349,7 @@ def asset(name):
 
 
 def layout(title, body, pages, current):
+    previews = f'\n<script src="{asset("sources.js")}" type="module"></script>' if 'class="sefaria"' in body else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -319,7 +361,7 @@ def layout(title, body, pages, current):
 <link rel="stylesheet" href="{asset("style.css")}">
 <script src="{asset("menu.js")}" defer></script>
 <script src="{asset("player.js")}" defer></script>
-<script src="{asset("feedback.js")}" type="module"></script>
+<script src="{asset("feedback.js")}" type="module"></script>{previews}
 </head>
 <body>
 <a class="skip" href="#content">Skip to the text</a>
@@ -348,7 +390,7 @@ def class_page(index, pages):
     if data:
         heading = f'{hebrew(data["title_he"], extra=" title-he")}\n<h1>{text(data["title_en"])}</h1>\n<p class="subtitle">{text(data["subtitle"])}</p>'
         intro = "\n".join(f"<h2>{text(head)}</h2>\n<p>{text(body)}</p>" for head, body in data["intro"])
-        passages = "\n".join(passage_html(n, p) for n, p in enumerate(data["passages"], 1))
+        passages = "\n".join(passage_html(n, p, page["sources"]) for n, p in enumerate(data["passages"], 1))
         recap = "\n".join(f"<li>{text(line)}</li>" for line in data["recap"])
         main = f"""<div class="intro">
 {intro}
@@ -440,7 +482,7 @@ def maamar_page(pages):
             )
         parts.append(
             f'<section id="{anchor}">\n<h2 class="class-mark">{link(page["file"], page["label"])}</h2>\n'
-            f'{note}{chr(10).join(map(maamar_entry, entries))}\n</section>'
+            f'{note}{chr(10).join(maamar_entry(entry, page['sources']) for entry in entries)}\n</section>'
         )
     if second_version is None or first_page is None:
         raise BuildError(
@@ -465,7 +507,7 @@ def maamar_page(pages):
 <section id="second-version">
 <h2>The second version</h2>
 <p class="version-note">The maamar ends above. This is the other version of pages 251 to 254, learned in {link(second_page["file"], second_page["label"])}. <a href="#{first_page}">Go to where the first version begins</a></p>
-{chr(10).join(map(maamar_entry, second_version))}
+{chr(10).join(maamar_entry(entry, second_page["sources"]) for entry in second_version)}
 </section>
 </div>
 <nav class="steps" aria-label="Previous and next">

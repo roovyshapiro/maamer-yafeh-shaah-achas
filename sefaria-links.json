@@ -1,0 +1,595 @@
+{
+  "Avos 4:17": [
+    {"text": "Avos 4:17", "url": "https://www.sefaria.org/Pirkei_Avot.4.17"}
+  ],
+  "Bamidbar 24:20": [
+    {"text": "Bamidbar 24:20", "url": "https://www.sefaria.org/Numbers.24.20"}
+  ],
+  "Yeshayahu 23:8; Hoshea 12:8; Devarim 8:17": [
+    {"text": "Yeshayahu 23:8", "url": "https://www.sefaria.org/Isaiah.23.8"},
+    {"text": "Hoshea 12:8", "url": "https://www.sefaria.org/Hosea.12.8"},
+    {"text": "Devarim 8:17", "url": "https://www.sefaria.org/Deuteronomy.8.17"}
+  ],
+  "Bava Metzia 40b": [
+    {"text": "Bava Metzia 40b", "url": "https://www.sefaria.org/Bava_Metzia.40b.11"}
+  ],
+  "Zechariah 2:8": [
+    {"text": "Zechariah 2:8", "url": "https://www.sefaria.org/Zechariah.2.8"}
+  ],
+  "Mekor Mayim Chayim on Baal Shem Tov, 12:2": [
+    {"text": "Mekor Mayim Chayim on Baal Shem Tov, 12:2", "url": "https://www.sefaria.org/Mekor_Mayim_Chayim_on_Baal_Shem_Tov,_Shemot.12.2"}
+  ],
+  "Chullin 139b; Bereishis 3:11": [
+    {"text": "Chullin 139b", "url": "https://www.sefaria.org/Chullin.139b.11"},
+    {"text": "Bereishis 3:11", "url": "https://www.sefaria.org/Genesis.3.11"}
+  ],
+  "Megillah 7b": [
+    {"text": "Megillah 7b", "url": "https://www.sefaria.org/Megillah.7b.7"}
+  ],
+  "Rosh Hashanah 17a; Eruvin 13b": [
+    {"text": "Rosh Hashanah 17a", "url": "https://www.sefaria.org/Rosh_Hashanah.17a.12"},
+    {"text": "Eruvin 13b", "url": "https://www.sefaria.org/Eruvin.13b.10"}
+  ],
+  "Rosh Hashanah 17a": [
+    {"text": "Rosh Hashanah 17a", "url": "https://www.sefaria.org/Rosh_Hashanah.17a.12", "classes": ["1"]},
+    {"text": "Rosh Hashanah 17a", "url": "https://www.sefaria.org/Rosh_Hashanah.17a.3-5", "classes": ["12", "21"]}
+  ],
+  "Rashi there": [
+    {"text": "Rashi there", "url": "https://www.sefaria.org/Rashi_on_Rosh_Hashanah.17a.12.1-3", "classes": ["1"]}
+  ],
+  "Devarim 30:19": [
+    {"text": "Devarim 30:19", "url": "https://www.sefaria.org/Deuteronomy.30.19"}
+  ],
+  "Michah 7:19": [
+    {"text": "Michah 7:19", "url": "https://www.sefaria.org/Micah.7.19"}
+  ],
+  "Yeshayahu 58:13; Shabbos 118b; Zohar II 88a-b; Malachi 2:3": [
+    {"text": "Yeshayahu 58:13", "url": "https://www.sefaria.org/Isaiah.58.13"},
+    {"text": "Shabbos 118b", "url": "https://www.sefaria.org/Shabbat.118b.2"},
+    {"text": "Zohar II 88a-b", "url": "https://www.sefaria.org/Zohar,_Yitro.27.453"},
+    {"text": "Malachi 2:3", "url": "https://www.sefaria.org/Malachi.2.3"}
+  ],
+  "Shabbos 118b": [
+    {"text": "Shabbos 118b", "url": "https://www.sefaria.org/Shabbat.118b.2"}
+  ],
+  "Mishlei 19:2. The edition notes this is not in our Targum.": [
+    {"text": "Mishlei 19:2", "url": "https://www.sefaria.org/Proverbs.19.2"}
+  ],
+  "Bamidbar Rabbah 3:1": [
+    {"text": "Bamidbar Rabbah 3:1", "url": "https://www.sefaria.org/Bamidbar_Rabbah.3.1"}
+  ],
+  "Tanya, ch. 3": [
+    {"text": "Tanya, ch. 3", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.3.13"}
+  ],
+  "Tanya, ch. 29": [
+    {"text": "Tanya, ch. 29", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.29.19"}
+  ],
+  "Yeshayahu 60:21": [
+    {"text": "Yeshayahu 60:21", "url": "https://www.sefaria.org/Isaiah.60.21"}
+  ],
+  "Shemos 25:8": [
+    {"text": "Shemos 25:8", "url": "https://www.sefaria.org/Exodus.25.8"}
+  ],
+  "Devarim 30:20": [
+    {"text": "Devarim 30:20", "url": "https://www.sefaria.org/Deuteronomy.30.20"}
+  ],
+  "Devarim 6:5": [
+    {"text": "Devarim 6:5", "url": "https://www.sefaria.org/Deuteronomy.6.5"}
+  ],
+  "Tehillim 131:2": [
+    {"text": "Tehillim 131:2", "url": "https://www.sefaria.org/Psalms.131.2"}
+  ],
+  "Vayikra 19:18": [
+    {"text": "Vayikra 19:18", "url": "https://www.sefaria.org/Leviticus.19.18"}
+  ],
+  "Mishlei 3:6": [
+    {"text": "Mishlei 3:6", "url": "https://www.sefaria.org/Proverbs.3.6"}
+  ],
+  "Avos 4:22": [
+    {"text": "Avos 4:22", "url": "https://www.sefaria.org/Pirkei_Avot.4.22"}
+  ],
+  "Tanya, ch. 7": [
+    {"text": "Tanya, ch. 7", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.7.9"}
+  ],
+  "Rashi, Shemos 8:2": [
+    {"text": "Rashi, Shemos 8:2", "url": "https://www.sefaria.org/Rashi_on_Exodus.8.2"}
+  ],
+  "Devarim 8:3": [
+    {"text": "Devarim 8:3", "url": "https://www.sefaria.org/Deuteronomy.8.3"}
+  ],
+  "Likkutei Torah, Tzav 13c": [
+    {"text": "Likkutei Torah, Tzav 13c", "url": "https://www.sefaria.org/Likkutei_Torah,_Tzav.7.8"}
+  ],
+  "Shmuel II 15:26": [
+    {"text": "Shmuel II 15:26", "url": "https://www.sefaria.org/II_Samuel.15.26"}
+  ],
+  "Rashi, Melachim II 11:2": [
+    {"text": "Rashi, Melachim II 11:2", "url": "https://www.sefaria.org/Rashi_on_II_Kings.11.2"}
+  ],
+  "Shemos 25:22": [
+    {"text": "Shemos 25:22", "url": "https://www.sefaria.org/Exodus.25.22"}
+  ],
+  "Yoma 54a": [
+    {"text": "Yoma 54a", "url": "https://www.sefaria.org/Yoma.54a.11"}
+  ],
+  "Berachos 62a": [
+    {"text": "Berachos 62a", "url": "https://www.sefaria.org/Berakhot.62a.3"}
+  ],
+  "Sanhedrin 4:5 (Mishnah)": [
+    {"text": "Sanhedrin 4:5 (Mishnah)", "url": "https://www.sefaria.org/Mishnah_Sanhedrin.4.5"}
+  ],
+  "Yevamos 53b": [
+    {"text": "Yevamos 53b", "url": "https://www.sefaria.org/Yevamot.53b.12"}
+  ],
+  "Bereishis 4:1": [
+    {"text": "Bereishis 4:1", "url": "https://www.sefaria.org/Genesis.4.1"}
+  ],
+  "Bereishis 2:24": [
+    {"text": "Bereishis 2:24", "url": "https://www.sefaria.org/Genesis.2.24"}
+  ],
+  "See Sifrei, Ki Seitzei 23:11, cited in Rashi there": [],
+  "Yoma 29a": [
+    {"text": "Yoma 29a", "url": "https://www.sefaria.org/Yoma.29a.1"}
+  ],
+  "Toldos Yaakov Yosef, Shelach; Keser Shem Tov I, 56": [
+    {"text": "Toldos Yaakov Yosef, Shelach", "url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Sh'lach.32"}
+  ],
+  "Chagigah 9b": [
+    {"text": "Chagigah 9b", "url": "https://www.sefaria.org/Chagigah.9b.10"}
+  ],
+  "Tanya, ch. 15": [
+    {"text": "Tanya, ch. 15", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.15.10"}
+  ],
+  "Maharsha, Chagigah 9b": [
+    {"text": "Maharsha, Chagigah 9b", "url": "https://www.sefaria.org/Chidushei_Agadot_on_Chagigah.9b.2"}
+  ],
+  "Baal Shem Tov 47:1": [
+    {"text": "Baal Shem Tov 47:1", "url": "https://www.sefaria.org/Ba'al_Shem_Tov,_Vaetchanan.47"}
+  ],
+  "Rashi, Beitzah 16a": [
+    {"text": "Rashi, Beitzah 16a", "url": "https://www.sefaria.org/Rashi_on_Beitzah.16a.11.2"}
+  ],
+  "Esther 1:12": [
+    {"text": "Esther 1:12", "url": "https://www.sefaria.org/Esther.1.12"}
+  ],
+  "Devarim 22:26": [
+    {"text": "Devarim 22:26", "url": "https://www.sefaria.org/Deuteronomy.22.26"}
+  ],
+  "Gittin 56a": [
+    {"text": "Gittin 56a", "url": "https://www.sefaria.org/Gittin.56a.2"}
+  ],
+  "Rambam, Hilchos Yesodei HaTorah 3:9": [
+    {"text": "Rambam, Hilchos Yesodei HaTorah 3:9", "url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah.3.9"}
+  ],
+  "Bereishis 31:43": [
+    {"text": "Bereishis 31:43", "url": "https://www.sefaria.org/Genesis.31.43"}
+  ],
+  "Basi LeGani 5711, sec. 6 (Sefer HaMaamarim Melukat II, p. 269)": [],
+  "Baal Shem Tov, Bereishis 125:1": [
+    {"text": "Baal Shem Tov, Bereishis 125:1", "url": "https://www.sefaria.org/Ba'al_Shem_Tov,_Bereshit.125"}
+  ],
+  "Rambam, Hilchos De'os 2:3": [
+    {"text": "Rambam, Hilchos De'os 2:3", "url": "https://www.sefaria.org/Mishneh_Torah,_Human_Dispositions.2.3"}
+  ],
+  "Tanya, ch. 22": [
+    {"text": "Tanya, ch. 22", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.22.8"}
+  ],
+  "Sotah 49b": [
+    {"text": "Sotah 49b", "url": "https://www.sefaria.org/Sotah.49b.3"}
+  ],
+  "Siddur, Shacharis of Shabbos, \"Keil Adon\"": [
+    {"text": "Siddur, Shacharis of Shabbos, \"Keil Adon\"", "url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shacharit,_Blessings_of_the_Shema,_First_Blessing_before_Shema.3"}
+  ],
+  "Devarim 4:35": [
+    {"text": "Devarim 4:35", "url": "https://www.sefaria.org/Deuteronomy.4.35"}
+  ],
+  "Melachim II 4:1-2": [
+    {"text": "Melachim II 4:1-2", "url": "https://www.sefaria.org/II_Kings.4.1-2"}
+  ],
+  "Esther 5:13": [
+    {"text": "Esther 5:13", "url": "https://www.sefaria.org/Esther.5.13"}
+  ],
+  "See Mishlei 7:18": [],
+  "Shemos 6:6": [
+    {"text": "Shemos 6:6", "url": "https://www.sefaria.org/Exodus.6.6"}
+  ],
+  "Sefas Emes, Va'eira, from the Chiddushei HaRim": [
+    {"text": "Sefas Emes, Va'eira", "url": "https://www.sefaria.org/Sefat_Emet,_Exodus,_Vaera.5.4"}
+  ],
+  "Sukkah 52a, on the yetzer hara in the time to come": [
+    {"text": "Sukkah 52a", "url": "https://www.sefaria.org/Sukkah.52a.4"}
+  ],
+  "See Iyov 13:13": [
+    {"text": "Iyov 13:13", "url": "https://www.sefaria.org/Job.13.13"}
+  ],
+  "See Likkutei Torah, Derushim for Rosh Hashanah, 62a": [],
+  "Bamidbar 11:29": [
+    {"text": "Bamidbar 11:29", "url": "https://www.sefaria.org/Numbers.11.29"}
+  ],
+  "Sanhedrin 97a": [
+    {"text": "Sanhedrin 97a", "url": "https://www.sefaria.org/Sanhedrin.97a.11"}
+  ],
+  "Yirmiyahu 31:33": [
+    {"text": "Yirmiyahu 31:33", "url": "https://www.sefaria.org/Jeremiah.31.34"}
+  ],
+  "Tanya, ch. 2": [
+    {"text": "Tanya, ch. 2", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.2.1"}
+  ],
+  "Tanya, ch. 47": [
+    {"text": "Tanya, ch. 47", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.47.1"}
+  ],
+  "Me'or Einayim, Pinchas": [
+    {"text": "Me'or Einayim, Pinchas", "url": "https://www.sefaria.org/Me'or_Einayim,_Pinchas.13"}
+  ],
+  "Shabbos 119b": [
+    {"text": "Shabbos 119b", "url": "https://www.sefaria.org/Shabbat.119b.10"}
+  ],
+  "Shir HaShirim 5:2-3": [
+    {"text": "Shir HaShirim 5:2-3", "url": "https://www.sefaria.org/Song_of_Songs.5.2-3"}
+  ],
+  "Berachos 61b": [
+    {"text": "Berachos 61b", "url": "https://www.sefaria.org/Berakhot.61b.9", "classes": ["7-8"]},
+    {"text": "Berachos 61b", "url": "https://www.sefaria.org/Berakhot.61b.7", "classes": ["15"]}
+  ],
+  "Maamarei Admur HaZaken HaKetzarim, Padah Beshalom, pp. 216-217": [],
+  "Mitteler Rebbe, Shaarei Teshuvah, Shaar HaTefillah, Biur, sec. 11": [],
+  "Bereishis 3:9-10": [
+    {"text": "Bereishis 3:9-10", "url": "https://www.sefaria.org/Genesis.3.9-10"}
+  ],
+  "Zohar, Bereishis (I, 53b), on \"He drove out the man\"": [
+    {"text": "Zohar, Bereishis (I, 53b)", "url": "https://www.sefaria.org/Zohar,_Bereshit.91.312"}
+  ],
+  "Nedarim 8b": [
+    {"text": "Nedarim 8b", "url": "https://www.sefaria.org/Nedarim.8b.6"}
+  ],
+  "Shir HaShirim 2:14": [
+    {"text": "Shir HaShirim 2:14", "url": "https://www.sefaria.org/Song_of_Songs.2.14"}
+  ],
+  "Arachin 2b": [
+    {"text": "Arachin 2b", "url": "https://www.sefaria.org/Arakhin.2b.12"}
+  ],
+  "Yirmiyahu 2:19": [
+    {"text": "Yirmiyahu 2:19", "url": "https://www.sefaria.org/Jeremiah.2.19"}
+  ],
+  "Rashi, Bereishis 27:27, when Yaakov came in": [
+    {"text": "Rashi, Bereishis 27:27", "url": "https://www.sefaria.org/Rashi_on_Genesis.27.27.1"}
+  ],
+  "Rashi, Bereishis 27:33, when Esav came in": [
+    {"text": "Rashi, Bereishis 27:33", "url": "https://www.sefaria.org/Rashi_on_Genesis.27.33.1"}
+  ],
+  "Tanya, Iggeres HaKodesh, Biur to sec. 27": [
+    {"text": "Tanya, Iggeres HaKodesh, Biur to sec. 27", "url": "https://www.sefaria.org/Tanya,_Part_IV;_Iggeret_HaKodesh.27.14"}
+  ],
+  "Mishlei 20:27": [
+    {"text": "Mishlei 20:27", "url": "https://www.sefaria.org/Proverbs.20.27"}
+  ],
+  "Devarim 4:4": [
+    {"text": "Devarim 4:4", "url": "https://www.sefaria.org/Deuteronomy.4.4"}
+  ],
+  "Tanya, ch. 49": [
+    {"text": "Tanya, ch. 49", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.49.11"}
+  ],
+  "See Yeshayahu 6:3": [],
+  "Or HaMeir, Tzav, in the name of the Maggid": [
+    {"text": "Or HaMeir, Tzav", "url": "https://www.sefaria.org/Ohr_HaMeir,_Tzav.1"}
+  ],
+  "Yerushalmi, Sanhedrin 1:2, Rabbi Akiva to Rabbi Shimon": [
+    {"text": "Yerushalmi, Sanhedrin 1:2", "url": "https://www.sefaria.org/Jerusalem_Talmud_Sanhedrin.1.2.38"}
+  ],
+  "Shemos 33:20": [
+    {"text": "Shemos 33:20", "url": "https://www.sefaria.org/Exodus.33.20"}
+  ],
+  "Tanya, ch. 24": [
+    {"text": "Tanya, ch. 24", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.24.18"}
+  ],
+  "See Berachos 57b; Chullin 97b, 98b": [
+    {"text": "Berachos 57b", "url": "https://www.sefaria.org/Berakhot.57b.13"}
+  ],
+  "Rosh, Chullin 7:37": [
+    {"text": "Rosh, Chullin 7:37", "url": "https://www.sefaria.org/Rosh_on_Chullin.7.37"}
+  ],
+  "Mishlei 9:17": [
+    {"text": "Mishlei 9:17", "url": "https://www.sefaria.org/Proverbs.9.17"}
+  ],
+  "Yom Kippur Machzor, Al Chet": [
+    {"text": "Yom Kippur Machzor, Al Chet", "url": "https://www.sefaria.org/Machzor_Yom_Kippur_Sefard,_Maariv_Service_for_Yom_Kippur_Eve,_Amidah.71"}
+  ],
+  "Nedarim 41a": [
+    {"text": "Nedarim 41a", "url": "https://www.sefaria.org/Nedarim.41a.4"}
+  ],
+  "Chagigah 5b": [
+    {"text": "Chagigah 5b", "url": "https://www.sefaria.org/Chagigah.5b.7"}
+  ],
+  "Yoma 86a": [
+    {"text": "Yoma 86a", "url": "https://www.sefaria.org/Yoma.86a.9"}
+  ],
+  "Avos 4:2": [
+    {"text": "Avos 4:2", "url": "https://www.sefaria.org/Pirkei_Avot.4.2"}
+  ],
+  "Bereishis 27:32": [
+    {"text": "Bereishis 27:32", "url": "https://www.sefaria.org/Genesis.27.32"}
+  ],
+  "Avos 2:1": [
+    {"text": "Avos 2:1", "url": "https://www.sefaria.org/Pirkei_Avot.2.1"}
+  ],
+  "See Bereishis Rabbah 44:21": [],
+  "Bereishis Rabbah 44:21": [
+    {"text": "Bereishis Rabbah 44:21", "url": "https://www.sefaria.org/Bereshit_Rabbah.44.21"}
+  ],
+  "Bereishis 38:24; see Zohar III, 72a": [
+    {"text": "Bereishis 38:24", "url": "https://www.sefaria.org/Genesis.38.24"},
+    {"text": "Zohar III, 72a", "url": "https://www.sefaria.org/Zohar,_Achrei_Mot.46.285"}
+  ],
+  "Zohar, Acharei Mos": [
+    {"text": "Zohar, Acharei Mos", "url": "https://www.sefaria.org/Zohar,_Achrei_Mot.46.285"}
+  ],
+  "Toldos Yaakov Yosef, Devarim": [
+    {"text": "Toldos Yaakov Yosef, Devarim", "url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Devarim.41"}
+  ],
+  "Devarim 28:66": [
+    {"text": "Devarim 28:66", "url": "https://www.sefaria.org/Deuteronomy.28.66"}
+  ],
+  "See Sifrei, Haazinu 32:6; Chagigah 10a": [
+    {"text": "Chagigah 10a", "url": "https://www.sefaria.org/Chagigah.10a.5"}
+  ],
+  "See Iyov 37:12": [],
+  "See Zohar I, 51a": [
+    {"text": "Zohar I, 51a", "url": "https://www.sefaria.org/Zohar,_Bereshit.86.257"}
+  ],
+  "See Koheles 6:12": [
+    {"text": "Koheles 6:12", "url": "https://www.sefaria.org/Ecclesiastes.6.12"}
+  ],
+  "Shabbos 152b": [
+    {"text": "Shabbos 152b", "url": "https://www.sefaria.org/Shabbat.152b.12", "classes": ["10"]},
+    {"text": "Shabbos 152b", "url": "https://www.sefaria.org/Shabbat.152b.7", "classes": ["12"]}
+  ],
+  "The Lubavitcher Rebbe, Terumah 5752, sec. 11": [],
+  "Bereishis 33:9, 11": [
+    {"text": "Bereishis 33:9", "url": "https://www.sefaria.org/Genesis.33.9"},
+    {"text": "11", "url": "https://www.sefaria.org/Genesis.33.11"}
+  ],
+  "Sefas Emes, Vayishlach": [
+    {"text": "Sefas Emes, Vayishlach", "url": "https://www.sefaria.org/Sefat_Emet,_Genesis,_Vayishlach.1.5"}
+  ],
+  "Bereishis 41:20-21": [
+    {"text": "Bereishis 41:20-21", "url": "https://www.sefaria.org/Genesis.41.20-21"}
+  ],
+  "Pesachim 30b": [
+    {"text": "Pesachim 30b", "url": "https://www.sefaria.org/Pesachim.30b.6"}
+  ],
+  "Yeshayahu 1:12, 14, 16": [
+    {"text": "Yeshayahu 1:12", "url": "https://www.sefaria.org/Isaiah.1.12"},
+    {"text": "14", "url": "https://www.sefaria.org/Isaiah.1.14"},
+    {"text": "16", "url": "https://www.sefaria.org/Isaiah.1.16"}
+  ],
+  "Quoted by the Lubavitcher Rebbe, Inyanah shel Toras HaChassidus, sec. 1": [],
+  "Yerushalmi, Berachos 2:4": [
+    {"text": "Yerushalmi, Berachos 2:4", "url": "https://www.sefaria.org/Jerusalem_Talmud_Berakhot.2.4.12"}
+  ],
+  "The Lubavitcher Rebbe, maamar of 15 Av 5747": [],
+  "Toldos Yaakov Yosef, Shelach": [
+    {"text": "Toldos Yaakov Yosef, Shelach", "url": "https://www.sefaria.org/Toldot_Yaakov_Yosef,_Sh'lach.16"}
+  ],
+  "Avos 6:6": [
+    {"text": "Avos 6:6", "url": "https://www.sefaria.org/Pirkei_Avot.6.6"}
+  ],
+  "Tanya, ch. 45": [
+    {"text": "Tanya, ch. 45", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.45.1"}
+  ],
+  "Midrash Tanchuma, Naso 16": [
+    {"text": "Midrash Tanchuma, Naso 16", "url": "https://www.sefaria.org/Midrash_Tanchuma,_Nasso.16"}
+  ],
+  "See Yirmiyahu 2:19": [
+    {"text": "Yirmiyahu 2:19", "url": "https://www.sefaria.org/Jeremiah.2.19"}
+  ],
+  "Torah Or, Beshalach, maamar 3": [
+    {"text": "Torah Or, Beshalach, maamar 3", "url": "https://www.sefaria.org/Torah_Ohr,_Beshalach.3.10"}
+  ],
+  "Berachos 30b; see Likkutei Torah, Balak 71c": [
+    {"text": "Berachos 30b", "url": "https://www.sefaria.org/Berakhot.30b.14"}
+  ],
+  "Rashi, Berachos 30b": [
+    {"text": "Rashi, Berachos 30b", "url": "https://www.sefaria.org/Rashi_on_Berakhot.30b.14.1"}
+  ],
+  "See Chullin 64b": [
+    {"text": "Chullin 64b", "url": "https://www.sefaria.org/Chullin.64b.3"}
+  ],
+  "Chullin 64b": [
+    {"text": "Chullin 64b", "url": "https://www.sefaria.org/Chullin.64b.3"}
+  ],
+  "Or Torah (the Maggid of Mezeritch), Kedoshim": [],
+  "See Shmuel II 14:14; Tanya, end of ch. 39": [
+    {"text": "Shmuel II 14:14", "url": "https://www.sefaria.org/II_Samuel.14.14"},
+    {"text": "Tanya, end of ch. 39", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.39.20"}
+  ],
+  "Tanya, ch. 39": [
+    {"text": "Tanya, ch. 39", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.39.20", "classes": ["12"]},
+    {"text": "Tanya, ch. 39", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.39.15", "classes": ["15"]}
+  ],
+  "Mishlei 15:11; Koheles 9:10": [
+    {"text": "Mishlei 15:11", "url": "https://www.sefaria.org/Proverbs.15.11"},
+    {"text": "Koheles 9:10", "url": "https://www.sefaria.org/Ecclesiastes.9.10"}
+  ],
+  "Shmuel I 2:6; Tehillim 30:4": [
+    {"text": "Shmuel I 2:6", "url": "https://www.sefaria.org/I_Samuel.2.6"},
+    {"text": "Tehillim 30:4", "url": "https://www.sefaria.org/Psalms.30.4"}
+  ],
+  "See Shabbos 152b": [],
+  "See Iyov 2:5": [
+    {"text": "Iyov 2:5", "url": "https://www.sefaria.org/Job.2.5"}
+  ],
+  "Iyov 2:5": [
+    {"text": "Iyov 2:5", "url": "https://www.sefaria.org/Job.2.5"}
+  ],
+  "See Koheles 12:7": [
+    {"text": "Koheles 12:7", "url": "https://www.sefaria.org/Ecclesiastes.12.7"}
+  ],
+  "See Rosh Hashanah 17a": [],
+  "Sotah 35a": [
+    {"text": "Sotah 35a", "url": "https://www.sefaria.org/Sotah.35a.15"}
+  ],
+  "The Lubavitcher Rebbe, third night of Chol HaMoed Sukkos 5714 (Toras Menachem)": [],
+  "Shmuel II 14:14": [
+    {"text": "Shmuel II 14:14", "url": "https://www.sefaria.org/II_Samuel.14.14"}
+  ],
+  "Sotah 36b": [
+    {"text": "Sotah 36b", "url": "https://www.sefaria.org/Sotah.36b.13"}
+  ],
+  "Likkutei Sichos, vol. 34, Hosafos to Eikev (letter of 28 Iyar 5721)": [],
+  "Bamidbar 19:17": [
+    {"text": "Bamidbar 19:17", "url": "https://www.sefaria.org/Numbers.19.17"}
+  ],
+  "Bereishis 2:25": [
+    {"text": "Bereishis 2:25", "url": "https://www.sefaria.org/Genesis.2.25"}
+  ],
+  "See Eichah 3:38": [
+    {"text": "Eichah 3:38", "url": "https://www.sefaria.org/Lamentations.3.38"}
+  ],
+  "Bereishis 45:5 and 45:8": [
+    {"text": "Bereishis 45:5", "url": "https://www.sefaria.org/Genesis.45.5"},
+    {"text": "45:8", "url": "https://www.sefaria.org/Genesis.45.8"}
+  ],
+  "Mishlei 30:28": [
+    {"text": "Mishlei 30:28", "url": "https://www.sefaria.org/Proverbs.30.28"}
+  ],
+  "Iyov 35:7": [
+    {"text": "Iyov 35:7", "url": "https://www.sefaria.org/Job.35.7"}
+  ],
+  "Igros Kodesh of the Lubavitcher Rebbe, vol. 23, letter 8,962": [],
+  "Siddur, Shemoneh Esrei": [
+    {"text": "Siddur, Shemoneh Esrei", "url": "https://www.sefaria.org/Weekday_Siddur_Chabad,_Shacharit,_The_Amidah.11"}
+  ],
+  "Sanhedrin 103a": [
+    {"text": "Sanhedrin 103a", "url": "https://www.sefaria.org/Sanhedrin.103a.3"}
+  ],
+  "Berachos 17a": [
+    {"text": "Berachos 17a", "url": "https://www.sefaria.org/Berakhot.17a.12"}
+  ],
+  "See Tanya, ch. 39": [
+    {"text": "Tanya, ch. 39", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.39.8"}
+  ],
+  "Mishlei 8:21; see the end of Uktzin": [
+    {"text": "Mishlei 8:21", "url": "https://www.sefaria.org/Proverbs.8.21"},
+    {"text": "the end of Uktzin", "url": "https://www.sefaria.org/Mishnah_Oktzin.3.12"}
+  ],
+  "See Tanya, ch. 35": [],
+  "Berachos 64a": [
+    {"text": "Berachos 64a", "url": "https://www.sefaria.org/Berakhot.64a.12"}
+  ],
+  "Tehillim 104:24": [
+    {"text": "Tehillim 104:24", "url": "https://www.sefaria.org/Psalms.104.24"}
+  ],
+  "Derech Mitzvosecha, quoted in HaYom Yom, 18 Kislev": [
+    {"text": "Derech Mitzvosecha", "url": "https://www.sefaria.org/Derekh_Mitzvotekha,_Shoresh_Mitzvat_HaTefillah.40"}
+  ],
+  "Ve'atah Tetzaveh, sec. 9 (Kuntres Purim Katan 5752)": [],
+  "Bereishis 42:21": [
+    {"text": "Bereishis 42:21", "url": "https://www.sefaria.org/Genesis.42.21"}
+  ],
+  "Avos 6:4": [
+    {"text": "Avos 6:4", "url": "https://www.sefaria.org/Pirkei_Avot.6.4"}
+  ],
+  "Meiri, Shabbos 21b": [
+    {"text": "Meiri, Shabbos 21b", "url": "https://www.sefaria.org/Meiri_on_Shabbat.21b.7"}
+  ],
+  "Yoma 86b": [
+    {"text": "Yoma 86b", "url": "https://www.sefaria.org/Yoma.86b.3"}
+  ],
+  "See Tanya, ch. 23": [],
+  "Berachos 6a": [
+    {"text": "Berachos 6a", "url": "https://www.sefaria.org/Berakhot.6a.17"}
+  ],
+  "Tehillim 73:25": [
+    {"text": "Tehillim 73:25", "url": "https://www.sefaria.org/Psalms.73.25"}
+  ],
+  "Beyom Ashtei Asar Yom 5731, sec. 13": [],
+  "Sicha of 20 Menachem Av 5711 (Toras Menachem)": [],
+  "The Baal Shem Tov (Keser Shem Tov, Hosafos, sec. 255)": [],
+  "Bereishis 4:4": [
+    {"text": "Bereishis 4:4", "url": "https://www.sefaria.org/Genesis.4.4"}
+  ],
+  "Bereishis 4:4-5": [
+    {"text": "Bereishis 4:4-5", "url": "https://www.sefaria.org/Genesis.4.4-5"}
+  ],
+  "Tehillim 103:12": [
+    {"text": "Tehillim 103:12", "url": "https://www.sefaria.org/Psalms.103.12"}
+  ],
+  "Mishlei 8:30": [
+    {"text": "Mishlei 8:30", "url": "https://www.sefaria.org/Proverbs.8.30"}
+  ],
+  "Toras Menachem, vol. 29, sicha of 19 Tishrei 5721": [],
+  "Shemos 3:3-4": [
+    {"text": "Shemos 3:3-4", "url": "https://www.sefaria.org/Exodus.3.3-4"}
+  ],
+  "Shemos Rabbah 2:6": [
+    {"text": "Shemos Rabbah 2:6", "url": "https://www.sefaria.org/Shemot_Rabbah.2.6"}
+  ],
+  "Bereishis 1:4": [
+    {"text": "Bereishis 1:4", "url": "https://www.sefaria.org/Genesis.1.4"}
+  ],
+  "Avodah Zarah 17a": [
+    {"text": "Avodah Zarah 17a", "url": "https://www.sefaria.org/Avodah_Zarah.17a.16"}
+  ],
+  "Eichah 3:38": [
+    {"text": "Eichah 3:38", "url": "https://www.sefaria.org/Lamentations.3.38"}
+  ],
+  "Amidah (Atah Kadosh)": [
+    {"text": "Amidah (Atah Kadosh)", "url": "https://www.sefaria.org/Weekday_Siddur_Chabad,_Shacharit,_The_Amidah.11"}
+  ],
+  "Shabbos Shacharis (Yotzer)": [
+    {"text": "Shabbos Shacharis (Yotzer)", "url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shacharit,_Blessings_of_the_Shema,_First_Blessing_before_Shema.2"}
+  ],
+  "Siddur, Shabbos Shacharis": [
+    {"text": "Siddur, Shabbos Shacharis", "url": "https://www.sefaria.org/Siddur_Ashkenaz,_Shabbat,_Shacharit,_Blessings_of_the_Shema,_First_Blessing_before_Shema.2"}
+  ],
+  "Berachos 64a; Tehillim 104:24": [
+    {"text": "Berachos 64a", "url": "https://www.sefaria.org/Berakhot.64a.12"},
+    {"text": "Tehillim 104:24", "url": "https://www.sefaria.org/Psalms.104.24"}
+  ],
+  "Avos 4:17; Bereishis 4:4; Tehillim 73:25": [
+    {"text": "Avos 4:17", "url": "https://www.sefaria.org/Pirkei_Avot.4.17"},
+    {"text": "Bereishis 4:4", "url": "https://www.sefaria.org/Genesis.4.4"},
+    {"text": "Tehillim 73:25", "url": "https://www.sefaria.org/Psalms.73.25"}
+  ],
+  "Zechariah 3:4": [
+    {"text": "Zechariah 3:4", "url": "https://www.sefaria.org/Zechariah.3.4"}
+  ],
+  "Chullin 139b": [
+    {"text": "Chullin 139b", "url": "https://www.sefaria.org/Chullin.139b.11"}
+  ],
+  "Yevamos 105b": [
+    {"text": "Yevamos 105b", "url": "https://www.sefaria.org/Yevamot.105b.5"}
+  ],
+  "Vayikra 16:1": [
+    {"text": "Vayikra 16:1", "url": "https://www.sefaria.org/Leviticus.16.1"}
+  ],
+  "Rashi on Vayikra 10:3": [
+    {"text": "Rashi on Vayikra 10:3", "url": "https://www.sefaria.org/Rashi_on_Leviticus.10.3.1"}
+  ],
+  "Or HaChaim on Vayikra 16:1": [
+    {"text": "Or HaChaim on Vayikra 16:1", "url": "https://www.sefaria.org/Or_HaChaim_on_Leviticus.16.1.15"}
+  ],
+  "See Sefer Yetzirah 1:8; Tanchuma, Naso 16; Tanya ch. 36": [
+    {"text": "Sefer Yetzirah 1:8", "url": "https://www.sefaria.org/Sefer_Yetzirah.1.8"},
+    {"text": "Tanchuma, Naso 16", "url": "https://www.sefaria.org/Midrash_Tanchuma,_Nasso.16"},
+    {"text": "Tanya ch. 36", "url": "https://www.sefaria.org/Tanya,_Part_I;_Likkutei_Amarim.36.1"}
+  ],
+  "Esther 1:7; Yeshayahu 45:18": [
+    {"text": "Esther 1:7", "url": "https://www.sefaria.org/Esther.1.7"},
+    {"text": "Yeshayahu 45:18", "url": "https://www.sefaria.org/Isaiah.45.18"}
+  ],
+  "The Lubavitcher Rebbe, Likkutei Sichos, vol. 27, p. 273": [],
+  "Chagigah 14b": [
+    {"text": "Chagigah 14b", "url": "https://www.sefaria.org/Chagigah.14b.8-9"}
+  ],
+  "The Lubavitcher Rebbe, first maamar of 11 Nissan 5722, sec. 4": [],
+  "Amidah (Atah Gibor)": [
+    {"text": "Amidah (Atah Gibor)", "url": "https://www.sefaria.org/Weekday_Siddur_Chabad,_Shacharit,_The_Amidah.7"}
+  ],
+  "Rambam, Yesodei HaTorah 7:2": [
+    {"text": "Rambam, Yesodei HaTorah 7:2", "url": "https://www.sefaria.org/Mishneh_Torah,_Foundations_of_the_Torah.7.2"}
+  ],
+  "Nefesh HaChaim 1:12": [
+    {"text": "Nefesh HaChaim 1:12", "url": "https://www.sefaria.org/Nefesh_HaChayim,_Gate_I.12.5"}
+  ]
+}

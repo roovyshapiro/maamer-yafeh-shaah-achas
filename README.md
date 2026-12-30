@@ -8,6 +8,7 @@ It has:
 
 - the full maamar in Hebrew with nekudos and in English
 - a page for each class, with each passage of the maamar followed by its explanation, summarized from the class, and the sources quoted
+- links from the sources to [Sefaria](https://www.sefaria.org/), with a preview of the text on a computer
 - the recording of each class, to watch or listen to
 - a PDF of each write-up, to download and print
 - a scan of the original printed maamar, to check the text against
@@ -26,6 +27,8 @@ Press the round lightbulb button at the right side of any page of the site, or [
 
 ## How it is built
 
-`py build.py` reads `content/`, `pdfs/`, `assets/` and `yafeh-shaah-achas-classes.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and nothing else. Files in `docs/` are generated, so don't edit them by hand.
+`py build.py` reads `content/`, `pdfs/`, `assets/`, `yafeh-shaah-achas-classes.json` and `sefaria-links.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and nothing else. Files in `docs/` are generated, so don't edit them by hand.
+
+`sefaria-links.json` lists every source as it is written on the site, with its Sefaria address. An empty list means the source stays plain text. A preview is loaded from Sefaria only when someone points at a link or reaches it with the keyboard.
 
 The fonts are EB Garamond (SIL Open Font License) and Frank Ruehl CLM (GNU General Public License, version 2). Their licenses are in `assets/fonts/`.
