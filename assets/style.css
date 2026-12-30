@@ -72,7 +72,7 @@ span.he { font-size: 1.15em; line-height: 1; }
 main {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 2.5rem var(--band) 3rem;
+  padding: 2.5rem var(--band) 5rem; /* room for the feedback button */
 }
 
 h1, h2, h3 { font-weight: 600; line-height: 1.3; }
@@ -192,6 +192,50 @@ main:has(#view-en:checked) .full-text .pair { display: block; }
 main:has(#view-he:checked) .full-text .en,
 main:has(#view-en:checked) .full-text .pair > .he { display: none; }
 
+/* ---------- Feedback ---------- */
+
+/* A round button that stays on the right side of the screen. */
+.report {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: #5f5a4c;
+  color: #fff;
+  box-shadow: 0 1px 5px rgb(31 31 31 / 0.4);
+}
+.report:hover { background: var(--ink); }
+/* Halfway up where there is an empty margin for it, and in the corner where it would cover the text. */
+@media (min-width: 84rem) {
+  .report { bottom: calc(50vh - 26px); }
+}
+#report {
+  width: min(34rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+  color: inherit;
+  border: 1px solid var(--olive);
+  border-radius: 3px;
+  padding: 1.2rem;
+}
+#report::backdrop { background: rgb(31 31 31 / 0.45); }
+#report h2 { margin-top: 0; }
+#report textarea, #report input { display: block; width: 100%; font: inherit; color: inherit; border: 1px solid var(--olive); border-radius: 3px; margin: 0.5rem 0 0.8rem; padding: 0.5rem; resize: vertical; }
+#report pre { background: var(--cream); font: inherit; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 1rem; padding: 0.6rem 0.8rem; }
+#report .links { justify-content: flex-start; margin-bottom: 0.7rem; }
+.small { color: var(--soft); font-size: 0.85rem; margin-bottom: 0.3rem; }
+#report-status { margin: 0; }
+
+.contact { border-top: 1px solid var(--line); font-size: 0.95rem; padding-top: 1rem; text-align: center; }
+.contact .links { gap: 0.5rem 1.5rem; }
+.mail { display: inline-flex; padding: 0.4rem; }
+.found svg { vertical-align: -0.35em; }
+
 /* ---------- Menu ---------- */
 
 .site-bar {
@@ -279,7 +323,7 @@ main:has(#view-en:checked) .full-text .pair > .he { display: none; }
   @page { margin: 0.75in; }
   html { font-size: 11pt; }
   body { display: block; }
-  .skip, .site-bar, #menu, .js #menu, .js #menu.open, .links .button, .download, .steps, .view, .players, .js .players, .player { display: none; }
+  .skip, .site-bar, #menu, .js #menu, .js #menu.open, .links .button, .download, .steps, .view, .players, .js .players, .player, .report, #report, .contact { display: none; }
   main { max-width: none; padding: 0; }
   .maamar { margin: 1rem 0; padding: 0.7rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .pair, tr, h2, h3 { break-inside: avoid; }

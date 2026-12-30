@@ -20,6 +20,10 @@ The Hebrew text of the maamar, the nekudos, the English translation and the clas
 
 This is not an official production of TheYeshiva.net. Rabbi YY Jacobson has not yet reviewed it or authorized it to be shared publicly.
 
+## Comments, suggestions and mistakes
+
+Press the round lightbulb button at the right side of any page of the site, or [open an issue](https://github.com/roovyshapiro/maamer-project/issues/new) here.
+
 ## How it is built
 
 `py build.py` reads `content/`, `pdfs/`, `assets/` and `yafeh-shaah-achas-classes.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and nothing else. Files in `docs/` are generated, so don't edit them by hand.

@@ -6,9 +6,10 @@
 <meta name="robots" content="noindex">
 <title>Class 21: Second Half of the Maamar: The Tzaddik Is the Biggest Addict of All | Yafeh Sha'ah Achas</title>
 <link rel="preload" href="assets/fonts/FrankRuehlCLM-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/menu.js" defer></script>
-<script src="assets/player.js" defer></script>
+<link rel="stylesheet" href="assets/style.css?v=1097eb09">
+<script src="assets/menu.js?v=fc1cd4d0" defer></script>
+<script src="assets/player.js?v=604e66c8" defer></script>
+<script src="assets/feedback.js?v=56878f02" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the text</a>
@@ -1170,5 +1171,25 @@
 </nav>
 <footer>Yafeh Sha'ah Achas, Class 21. Maamarei Admur HaEmtzai, Kuntreisim, pp. 247-256</footer>
 </main>
+<a class="report" id="report-button" href="mailto:roovyshapiro@gmail.com?subject=Website%20feedback%3A%20Class%2021%3A%20Second%20Half%20of%20the%20Maamar%3A%20The%20Tzaddik%20Is%20the%20Biggest%20Addict%20of%20All" title="Comments? Suggestions? Found a mistake?"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17.5c0-2-.8-3-1.8-4.2a6.3 6.3 0 1 1 9.6 0c-1 1.2-1.8 2.2-1.8 4.2z"/><path d="M9.7 20.2h4.6M10.8 22.6h2.4"/></svg><span class="hidden">Comments? Suggestions? Found a mistake?</span></a>
+<dialog id="report" aria-labelledby="report-title" data-email="roovyshapiro@gmail.com" data-service="https://formspree.io/f/xkjbejyn">
+<form>
+<h2 id="report-title">Comments? Suggestions? Found a mistake?</h2>
+<label for="report-note">Share an idea, a correction to the translation, a problem with the site, or anything else.</label>
+<textarea id="report-note" rows="5" required></textarea>
+<label for="report-reply">Your email, only if you would like a reply (optional)</label>
+<input type="email" id="report-reply" autocomplete="email">
+<div class="links">
+<button class="button main" id="report-send">Send</button>
+<button type="button" class="button" id="report-close">Close</button>
+</div>
+<details class="small">
+<summary>What is sent with your note</summary>
+<pre id="report-details"></pre>
+<p>Notes are delivered by Formspree.</p>
+</details>
+<p id="report-status" role="status"></p>
+</form>
+</dialog>
 </body>
 </html>

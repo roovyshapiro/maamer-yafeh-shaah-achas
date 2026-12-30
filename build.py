@@ -6,6 +6,7 @@ Text is copied from the JSON exactly as written: it is never edited or
 Unicode-normalized, only escaped for HTML.
 """
 
+import hashlib
 import html
 import json
 import re
@@ -24,6 +25,19 @@ LINKS_FILE = ROOT / "yafeh-shaah-achas-classes.json"
 
 SITE_NAME = "Yafeh Sha'ah Achas"
 PRINTED_IN = "Maamarei Admur HaEmtzai, Kuntreisim, pp. 241-256"
+EMAIL = "roovyshapiro@gmail.com"
+REPO = "https://github.com/roovyshapiro/maamer-project"
+# The form at formspree.io that emails the notes to EMAIL, for example "abcdwxyz". It is not a secret.
+FORM_ID = "xkjbejyn"
+LINKEDIN = "https://www.linkedin.com/in/roovyshapiro/"
+FEEDBACK_TITLE = "Comments? Suggestions? Found a mistake?"
+# A lightbulb.
+REPORT_ICON = (
+    '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" '
+    'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+    '<path d="M9 17.5c0-2-.8-3-1.8-4.2a6.3 6.3 0 1 1 9.6 0c-1 1.2-1.8 2.2-1.8 4.2z"/>'
+    '<path d="M9.7 20.2h4.6M10.8 22.6h2.4"/></svg>'
+)
 ORIGINAL_PDF = "Yafeh Shaah Achas - Original printed maamar.pdf"
 
 # Pages 251 to 254 of the printed maamar have two versions side by side. The first
@@ -263,6 +277,36 @@ def menu(pages, current):
     return "<ul>\n" + "\n".join(items) + "\n</ul>"
 
 
+def feedback(title):
+    """The feedback button and its popup. assets/feedback.js runs them."""
+    subject = quote(f"Website feedback: {title.split(' | ')[0]}")
+    return f"""<a class="report" id="report-button" href="mailto:{EMAIL}?subject={subject}" title="{FEEDBACK_TITLE}">{REPORT_ICON}<span class="hidden">{FEEDBACK_TITLE}</span></a>
+<dialog id="report" aria-labelledby="report-title" data-email="{EMAIL}" data-service="{f"https://formspree.io/f/{FORM_ID}" if FORM_ID else ""}">
+<form>
+<h2 id="report-title">{FEEDBACK_TITLE}</h2>
+<label for="report-note">Share an idea, a correction to the translation, a problem with the site, or anything else.</label>
+<textarea id="report-note" rows="5" required></textarea>
+<label for="report-reply">Your email, only if you would like a reply (optional)</label>
+<input type="email" id="report-reply" autocomplete="email">
+<div class="links">
+<button class="button main" id="report-send">Send</button>
+<button type="button" class="button" id="report-close">Close</button>
+</div>
+<details class="small">
+<summary>What is sent with your note</summary>
+<pre id="report-details"></pre>
+<p>Notes are delivered by Formspree.</p>
+</details>
+<p id="report-status" role="status"></p>
+</form>
+</dialog>"""
+
+
+def asset(name):
+    """The address of a style or script. It changes with the file, so browsers never use an old copy."""
+    return f"assets/{name}?v={hashlib.sha256((ASSETS / name).read_bytes()).hexdigest()[:8]}"
+
+
 def layout(title, body, pages, current):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -272,9 +316,10 @@ def layout(title, body, pages, current):
 <meta name="robots" content="noindex">
 <title>{html.escape(title, quote=False)}</title>
 <link rel="preload" href="assets/fonts/FrankRuehlCLM-Medium.otf" as="font" type="font/otf" crossorigin>
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/menu.js" defer></script>
-<script src="assets/player.js" defer></script>
+<link rel="stylesheet" href="{asset("style.css")}">
+<script src="{asset("menu.js")}" defer></script>
+<script src="{asset("player.js")}" defer></script>
+<script src="{asset("feedback.js")}" type="module"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to the text</a>
@@ -288,6 +333,7 @@ def layout(title, body, pages, current):
 <main id="content">
 {body}
 </main>
+{feedback(title)}
 </body>
 </html>
 """
@@ -461,7 +507,15 @@ def welcome_page(pages):
 <li><strong>A page for each class.</strong> Each passage of the maamar is followed by its explanation, summarized from the class, with the sources quoted. You can also watch or listen to the class there, and download the write-up as a PDF to print.</li>
 </ul>
 <p>Every class is listed in the menu.</p>
-</div>"""
+</div>
+<footer class="contact">
+<p class="found">{FEEDBACK_TITLE} On any page, press {REPORT_ICON} at the right side of the screen.</p>
+<p class="links">
+{new_tab(REPO, "This project on GitHub")}
+{new_tab(LINKEDIN, "LinkedIn")}
+<a class="mail" href="mailto:{EMAIL}"><svg viewBox="0 0 24 18" width="24" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="1" y="1" width="22" height="16" rx="2"/><path d="m2 3 10 7.5L22 3"/></svg><span class="hidden">Send an email to {EMAIL}</span></a>
+</p>
+</footer>"""
     return layout(f"{SITE_NAME}: a maamar of the Mitteler Rebbe", body, pages, "index.html")
 
 
