@@ -27,7 +27,7 @@ SOURCES_FILE = ROOT / "sefaria-links.json"
 SITE_NAME = "Yafeh Sha'ah Achas"
 PRINTED_IN = "Maamarei Admur HaEmtzai, Kuntreisim, pp. 241-256"
 EMAIL = "roovyshapiro@gmail.com"
-REPO = "https://github.com/roovyshapiro/maamer-project"
+REPO = "https://github.com/roovyshapiro/maamer-yafeh-shaah-achas"
 # The form at formspree.io that emails the notes to EMAIL, for example "abcdwxyz". It is not a secret.
 FORM_ID = "xkjbejyn"
 LINKEDIN = "https://www.linkedin.com/in/roovyshapiro/"

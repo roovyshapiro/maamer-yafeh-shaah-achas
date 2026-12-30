@@ -2,7 +2,7 @@
 
 A website for learning the Mitteler Rebbe's maamar *Yafeh Sha'ah Achas*, following a series of classes by Rabbi YY Jacobson on [TheYeshiva.net](https://www.theyeshiva.net/).
 
-**Open the site: https://roovyshapiro.github.io/maamer-project/**
+**Open the site: https://roovyshapiro.github.io/maamer-yafeh-shaah-achas/**
 
 It has:
 
@@ -23,7 +23,7 @@ This is not an official production of TheYeshiva.net. Rabbi YY Jacobson has not 
 
 ## Comments, suggestions and mistakes
 
-Press the round lightbulb button at the right side of any page of the site, or [open an issue](https://github.com/roovyshapiro/maamer-project/issues/new) here.
+Press the round lightbulb button at the right side of any page of the site, or [open an issue](https://github.com/roovyshapiro/maamer-yafeh-shaah-achas/issues/new) here.
 
 ## How it is built
 
