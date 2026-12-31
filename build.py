@@ -8,13 +8,22 @@ Unicode-normalized, only escaped for HTML.
 
 import hashlib
 import html
+import io
 import json
 import re
 import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import date
 from pathlib import Path
 from urllib.parse import quote
+
+try:
+    from pypdf import PdfReader, PdfWriter
+    from pypdf.errors import PyPdfError
+except ImportError:
+    sys.exit("BUILD STOPPED: this needs pypdf, which joins the PDFs. To install it: py -m pip install pypdf")
 
 import introduction
 
@@ -29,6 +38,7 @@ SOURCES_FILE = ROOT / "sefaria-links.json"
 SITE_NAME = "Yafeh Sha'ah Achas"
 PRINTED_IN = "Maamarei Admur HaEmtzai, Kuntreisim, pp. 241-256"
 EMAIL = "roovyshapiro@gmail.com"
+SITE = "https://roovyshapiro.github.io/maamer-yafeh-shaah-achas/"
 REPO = "https://github.com/roovyshapiro/maamer-yafeh-shaah-achas"
 # The form at formspree.io that emails the notes to EMAIL, for example "abcdwxyz". It is not a secret.
 FORM_ID = "xkjbejyn"
@@ -42,6 +52,20 @@ REPORT_ICON = (
     '<path d="M9.7 20.2h4.6M10.8 22.6h2.4"/></svg>'
 )
 ORIGINAL_PDF = "Yafeh Shaah Achas - Original printed maamar.pdf"
+# The introduction and every write-up in one file. The build makes it from the PDFs in pdfs/.
+COMPLETE_PDF = "Yafeh Shaah Achas - Introduction and all classes.pdf"
+# Its cover: a page with the notices, and on its back the list of classes.
+COVER_PDF = "Yafeh Shaah Achas - Cover.pdf"
+COVER_PAGES = 2
+BROWSERS = [
+    r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+    r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
+]
+# These are on the welcome page and on the cover.
+ABOUT_MAAMAR = "The Mishnah says that one hour of teshuvah and good deeds in this world is better than all the life of the World to Come (Avos 4:17). The Mitteler Rebbe, Rabbi DovBer, the second Rebbe of Chabad, opens this maamar with that line. To explain it, he reads Amalek and the seven nations of Canaan as forces inside a person. He asks what we are really looking for when we can't let go of something, and how that can heal."
+DRAFT_NOTICE = "This is not an official production of TheYeshiva.net. Rabbi YY Jacobson has not yet reviewed it or authorized it to be shared publicly."
 
 # Pages 251 to 254 of the printed maamar have two versions side by side. The first
 # begins with Class 13. The second is in the Class 19 file, between these two markers.
@@ -619,7 +643,135 @@ def introduction_page(pages):
     return layout(introduction.TITLE, body, pages, "introduction.html")
 
 
-def welcome_page(pages):
+def disclaimer(place, printed):
+    """The AI disclaimer, for the welcome page and the cover of the PDF. place() makes the name of a website."""
+    return (
+        "The Hebrew text of the maamar, the nekudos, the English translation, the introduction and the class summaries "
+        "were made with the help of AI. Sources were found through "
+        f'{place("https://bereishes.com/", "bereishes.com")}, {place("https://chabad.ai/", "chabad.ai")}, '
+        f'{place("https://www.sefaria.org/", "Sefaria")}, {place("https://www.chabad.org/", "chabad.org")} and '
+        f'{place("https://chabadlibrary.org/", "chabadlibrary.org")}. There may be mistakes, so please check everything '
+        f"here against {printed}, the sources and the classes themselves before relying on it or quoting it."
+    )
+
+
+def cover_html(pages, parts):
+    """The cover of the PDF of everything, and on its back the list of what is in it."""
+    count = sum(len(page["classes"]) for page in pages)
+    reviews = " and ".join(map(str, sorted(REVIEW_CLASSES)))
+    rows = "\n".join(
+        f'<tr><th>{label}</th><td>{"<br>".join(text(title) for title in titles)}</td>'
+        f'<td class="pages">{first}{f"-{last}" if last > first else ""}</td></tr>'
+        for label, titles, _, first, last in parts
+    )
+    return f"""<title>{SITE_NAME}</title>
+<style>
+@font-face {{ font-family: EBG; src: url("fonts/EBGaramond.woff2"); font-weight: 400 800; }}
+@font-face {{ font-family: EBG; src: url("fonts/EBGaramond-Italic.woff2"); font-weight: 400 800; font-style: italic; }}
+@font-face {{ font-family: FRK; src: url("fonts/FrankRuehlCLM-Bold.otf"); font-weight: 700; }}
+@page {{ size: letter; margin: 0.8in 0.85in 0.7in; }}
+body {{ font: 12pt/1.36 EBG, serif; color: #1f1f1f; margin: 0; print-color-adjust: exact; }}
+header {{ text-align: center; margin: 0.25in 0 0.3in; }}
+.he {{ font: 700 46pt/1.3 FRK, serif; }}
+h1 {{ font-size: 23pt; font-weight: 600; line-height: 1.2; margin: 0; }}
+.subtitle {{ color: #595959; font-size: 13.5pt; font-style: italic; margin: 5pt 0 0; }}
+h2 {{ font-size: 15pt; font-weight: 600; margin: 0 0 3pt; }}
+p {{ margin: 0 0 7pt; }}
+.address {{ font-weight: 600; white-space: nowrap; }}
+.notice {{ background: #f3f0e8; border: 1.5pt solid #8b8574; margin: 13pt 0 0; padding: 9pt 13pt 4pt; }}
+.contents {{ break-before: page; }}
+table {{ border-collapse: collapse; width: 100%; font-size: 11.5pt; line-height: 1.25; margin-top: 8pt; }}
+th, td {{ border-bottom: 0.5pt solid #d9d5ca; padding: 5pt 10pt 5pt 0; text-align: left; vertical-align: top; }}
+thead th {{ border-bottom: 1pt solid #444; }}
+th {{ font-weight: 600; white-space: nowrap; }}
+.pages {{ padding-right: 0; text-align: right; white-space: nowrap; }}
+</style>
+<header>
+<div class="he" lang="he" dir="rtl">{html.escape(title_he(pages))}</div>
+<h1>{SITE_NAME}</h1>
+<p class="subtitle">A maamar of the Mitteler Rebbe, learned with Rabbi YY Jacobson</p>
+</header>
+<h2>About this study guide</h2>
+<p>{ABOUT_MAAMAR}</p>
+<p>Rabbi YY Jacobson taught the maamar in a series of {count} classes on TheYeshiva.net in November and December 2026. He has said that he hopes it will become the basic manual for understanding pain, addiction and healing.</p>
+<p>This guide begins with an introduction to the whole maamar. After it comes a write-up of each class, with the Hebrew text, an English translation, and an explanation summarized from the class. Classes {reviews} go through the whole maamar again.</p>
+<p>To watch or listen to the classes, or to send a correction, go to:<br><strong class="address">{SITE.removeprefix("https://").rstrip("/")}</strong></p>
+<section class="notice">
+<h2>AI DISCLAIMER</h2>
+<p>{disclaimer(lambda address, name: name, "the original printed maamar")}</p>
+</section>
+<section class="notice">
+<h2>Draft for review</h2>
+<p>{DRAFT_NOTICE}</p>
+</section>
+<section class="contents">
+<h2>What is in this file</h2>
+<p>The number at the bottom of each page starts again with every class. The numbers here count from the cover, so you can use them to print only one part.</p>
+<table>
+<thead><tr><th>Part</th><th>Title</th><th class="pages">Pages</th></tr></thead>
+<tbody>
+{rows}
+</tbody>
+</table>
+</section>"""
+
+
+def cover_pdf(content):
+    """The cover as a PDF, kept in pdfs/. It is made again, with Chrome or Edge, only when its text changes."""
+    path = PDFS / COVER_PDF
+    version = hashlib.sha256(content.encode()).hexdigest()
+    if path.is_file() and (PdfReader(path).metadata or {}).get("/Version") == version:
+        return path
+    browser = next((b for b in BROWSERS if Path(b).is_file()), None)
+    if not browser:
+        raise BuildError("The cover of the PDF of everything has changed, and making it again needs Chrome or Edge")
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        source, printed = Path(folder, "cover.html"), Path(folder, "cover.pdf")
+        source.write_text(
+            f'<!DOCTYPE html>\n<html lang="en">\n<meta charset="utf-8">\n<base href="{ASSETS.as_uri()}/">\n{content}\n</html>',
+            encoding="utf-8",
+        )
+        try:
+            subprocess.run(
+                [browser, "--headless=new", "--disable-gpu", f"--user-data-dir={Path(folder, 'browser')}",
+                 "--no-pdf-header-footer", f"--print-to-pdf={printed}", source.as_uri()],
+                capture_output=True, timeout=60, check=True,
+            )
+            cover = PdfWriter(clone_from=printed)
+        except (OSError, subprocess.SubprocessError, PyPdfError) as error:
+            raise BuildError(f"Could not make the cover of the PDF of everything: {error}")
+    if len(cover.pages) != COVER_PAGES:
+        raise BuildError(f"The cover of the PDF of everything has {len(cover.pages)} pages, but it should fit on {COVER_PAGES}")
+    cover.add_metadata({"/Title": f"{SITE_NAME}: cover", "/Version": version})
+    cover.write(path)
+    return path
+
+
+def complete_pdf(pages):
+    """The cover, the introduction and every write-up in one file, with a bookmark for each. Returns it and its page count."""
+    files = [("Introduction", ["An overview of the maamar"], introduction.PDF)]
+    files += [(p["label"], [c["title"] for c in p["classes"]], p["data"]["file_name"]) for p in pages if p["data"]]
+    parts, first = [], COVER_PAGES + 1
+    for label, titles, name in files:
+        try:
+            last = first + len(PdfReader(PDFS / name).pages) - 1
+        except (OSError, PyPdfError) as error:
+            raise BuildError(f"Cannot add '{name}' to the PDF of everything: {error}")
+        parts.append((label, titles, name, first, last))
+        first = last + 1
+
+    joined = PdfWriter()
+    joined.append(cover_pdf(cover_html(pages, parts)), outline_item="Cover", import_outline=False)
+    for label, titles, name, *_ in parts:
+        joined.append(PDFS / name, outline_item=f'{label}: {" / ".join(titles)}')
+    joined.compress_identical_objects()
+    joined.add_metadata({"/Title": f"{SITE_NAME}: introduction and all classes"})
+    file = io.BytesIO()
+    joined.write(file)
+    return file.getvalue(), len(joined.pages)
+
+
+def welcome_page(pages, complete, page_count):
     first = pages[0]
     body = f"""<header class="page-head">
 {hebrew(title_he(pages), extra=" title-he")}
@@ -634,14 +786,14 @@ def welcome_page(pages):
 <div class="welcome">
 <section class="notice">
 <h2>AI DISCLAIMER</h2>
-<p>The Hebrew text of the maamar, the nekudos, the English translation, the introduction and the class summaries were made with the help of AI. Sources were found through {new_tab("https://bereishes.com/", "bereishes.com")}, {new_tab("https://chabad.ai/", "chabad.ai")}, {new_tab("https://www.sefaria.org/", "Sefaria")}, {new_tab("https://www.chabad.org/", "chabad.org")} and {new_tab("https://chabadlibrary.org/", "chabadlibrary.org")}. There may be mistakes, so please check everything here against {original("the original printed maamar")}, the sources and the classes themselves before relying on it or quoting it.</p>
+<p>{disclaimer(new_tab, original("the original printed maamar"))}</p>
 </section>
 <section class="notice">
 <h2>Draft for review</h2>
-<p>This is not an official production of TheYeshiva.net. Rabbi YY Jacobson has not yet reviewed it or authorized it to be shared publicly.</p>
+<p>{DRAFT_NOTICE}</p>
 </section>
 <h2>The maamar</h2>
-<p>The Mishnah says that one hour of teshuvah and good deeds in this world is better than all the life of the World to Come (Avos 4:17). The Mitteler Rebbe, Rabbi DovBer, the second Rebbe of Chabad, opens this maamar with that line. To explain it, he reads Amalek and the seven nations of Canaan as forces inside a person. He asks what we are really looking for when we can't let go of something, and how that can heal.</p>
+<p>{ABOUT_MAAMAR}</p>
 <h2>The classes</h2>
 <p>Rabbi YY Jacobson taught the maamar in a series of classes on {new_tab("https://www.theyeshiva.net/", "TheYeshiva.net")} in November and December 2026. The last two, {link("class-20.html", "Class 20")} and {link("class-21.html", "Class 21")}, go through the whole maamar again. This site goes along with them, so that you can learn the text itself, review a class, or catch up on one you missed.</p>
 <h2>What is here</h2>
@@ -652,6 +804,9 @@ def welcome_page(pages):
 <li><strong>A page for each class.</strong> Each passage of the maamar is followed by its explanation, summarized from the class, with the sources quoted. You can also watch or listen to the class there, and download the write-up as a PDF to print.</li>
 </ul>
 <p>Every class is listed in the menu.</p>
+<h2>Print everything</h2>
+<p>The introduction and every class write-up are also in one long PDF, in order, with a cover page and a list of the classes, to print and use as a study guide.</p>
+<p><a class="button" href="pdfs/{quote(COMPLETE_PDF)}" download>Download everything as one PDF</a> <span class="file-size">{page_count} pages, {len(complete) / 1_000_000:.1f} MB</span></p>
 </div>
 <footer class="contact">
 <p class="found">{FEEDBACK_TITLE} On any page, press {REPORT_ICON} at the right side of the screen.</p>
@@ -668,7 +823,8 @@ def welcome_page(pages):
 
 def write_site(pages):
     # Make every page first, so that a problem leaves the old site as it was.
-    output = {"introduction.html": introduction_page(pages), "index.html": welcome_page(pages), "maamar.html": maamar_page(pages)}
+    complete, page_count = complete_pdf(pages)
+    output = {"introduction.html": introduction_page(pages), "index.html": welcome_page(pages, complete, page_count), "maamar.html": maamar_page(pages)}
     output |= {page["file"]: class_page(i, pages) for i, page in enumerate(pages)}
 
     # .nojekyll tells GitHub Pages to serve the files as they are. It also marks
@@ -690,6 +846,7 @@ def write_site(pages):
             shutil.copyfile(PDFS / name, DOCS / "pdfs" / name)
     for name in (introduction.PDF, ORIGINAL_PDF):
         shutil.copyfile(PDFS / name, DOCS / "pdfs" / name)
+    (DOCS / "pdfs" / COMPLETE_PDF).write_bytes(complete)
     without = [page["label"] for page in pages if not page["data"]]
     print(f"Built {len(output)} pages in docs/. No write-up yet: {', '.join(without) or 'none'}")
 

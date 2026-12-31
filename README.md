@@ -11,7 +11,7 @@ It has:
 - a page for each class, with each passage of the maamar followed by its explanation, summarized from the class, and the sources quoted
 - links from the sources to [Sefaria](https://www.sefaria.org/), with a preview of the text on a computer
 - the recording of each class, to watch or listen to
-- a PDF of each write-up, to download and print
+- a PDF of each write-up, to download and print, and one PDF of everything
 - a scan of the original printed maamar, to check the text against
 
 ## AI DISCLAIMER
@@ -28,7 +28,7 @@ Press the round lightbulb button at the right side of any page of the site, or [
 
 ## How it is built
 
-`py build.py` reads `content/`, `introduction.py` (the words and drawings of the introduction), `pdfs/`, `assets/`, `yafeh-shaah-achas-classes.json` and `sefaria-links.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and nothing else. Files in `docs/` are generated, so don't edit them by hand.
+`py build.py` reads `content/`, `introduction.py` (the words and drawings of the introduction), `pdfs/`, `assets/`, `yafeh-shaah-achas-classes.json` and `sefaria-links.json`, and writes the website to `docs/`. It needs Python 3.12 or newer and `pypdf` (`py -m pip install pypdf`), which joins the PDFs into one. When the text of that PDF's cover changes, it also needs Chrome or Edge to make the cover again. Files in `docs/` are generated, so don't edit them by hand.
 
 `sefaria-links.json` lists every source as it is written on the site, with its Sefaria address. An empty list means the source stays plain text. A preview is loaded from Sefaria only when someone points at a link or reaches it with the keyboard.
 
