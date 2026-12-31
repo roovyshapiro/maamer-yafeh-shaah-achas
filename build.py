@@ -16,6 +16,8 @@ from datetime import date
 from pathlib import Path
 from urllib.parse import quote
 
+import introduction
+
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / "content"
 PDFS = ROOT / "pdfs"
@@ -139,6 +141,8 @@ def load_pages():
     """One page per write-up, plus one for each class that has no write-up."""
     if not (PDFS / ORIGINAL_PDF).is_file():
         raise BuildError(f"The scan of the printed maamar, '{ORIGINAL_PDF}', is not in pdfs/")
+    if not (PDFS / introduction.PDF).is_file():
+        raise BuildError(f"The PDF of the introduction, '{introduction.PDF}', is not in pdfs/")
 
     classes = {}
     for entry in read_json(LINKS_FILE)["classes"]:
@@ -313,6 +317,7 @@ def menu(pages, current):
         return f'<li>{link(page_file, f"<span class=\"menu-label\">{label}</span>{lines}", here)}</li>'
 
     items = [item("index.html", "Welcome", ["About this project"])]
+    items.append(item("introduction.html", "Introduction", ["An overview of the maamar"]))
     items.append(item("maamar.html", "The maamar", ["The full text"]))
     items += [item(p["file"], p["label"], [c["title"] for c in p["classes"]]) for p in pages]
     return "<ul>\n" + "\n".join(items) + "\n</ul>"
@@ -518,6 +523,102 @@ def maamar_page(pages):
     return layout(f"{SITE_NAME}: the full maamar", body, pages, "maamar.html")
 
 
+# A tag or a finished link, which are left alone, or a mention such as "Class 5" or "Classes 7 to 9, and 15".
+CLASS_MENTION = re.compile(r"<a .*?</a>|<[^>]*>|\bClass(?:es)? \d+(?:(?:, and |, | and | to )\d+)*", re.DOTALL | re.IGNORECASE)
+
+
+def link_classes(markup, page_of):
+    """Link every class that is mentioned to its page. Classes on the same page share one link."""
+    def links(match):
+        if match[0].startswith("<"):
+            return match[0]
+        word, first, *rest = re.split(r"(\d+)", match[0])
+        done, label, page_file = "", word + first, page_of(int(first))
+        for joiner, number in zip(rest[::2], rest[1::2]):
+            if page_of(int(number)) == page_file:
+                label += joiner + number
+            else:
+                done += link(page_file, label) + joiner
+                label, page_file = number, page_of(int(number))
+        return done + link(page_file, label)
+
+    return CLASS_MENTION.sub(links, markup)
+
+
+def class_list(parts, page_of):
+    """What each class covers, for the introduction."""
+    done = []
+    for part, color, rows in parts:
+        done.append(f'<div class="part" style="--part: {color}">\n<h3>{text(part)}</h3>')
+        for name, printed_on, title, summary, look in rows:
+            numbers = re.findall(r"\d+", name)
+            done.append(
+                f'<div class="entry">\n<div class="number">{"-".join(numbers)}</div>\n<div>\n'
+                f'<div class="entry-head"><strong>{link(page_of(int(numbers[0])), text(title))}</strong> '
+                f'<span>{name}, {printed_on}</span></div>\n'
+                f'<p>{text(summary)} <em>Look for: {text(look)}.</em></p>\n</div>\n</div>'
+            )
+        done.append("</div>")
+    return "\n".join(done)
+
+
+def introduction_block(block, page_of):
+    kind, value = block
+    if kind == "figure":
+        return value(page_of)
+    if kind == "maamar":
+        return f'<div class="maamar">\n{maamar_entry(value, {})}\n</div>'
+    if kind == "cards":
+        cards = "\n".join(
+            f'<div class="card">\n<p class="question">{text(question)}</p>\n<p>{text(answer)}</p>\n<p class="where">{where}</p>\n</div>'
+            for question, answer, where in value
+        )
+        return f'<div class="cards">\n{cards}\n</div>'
+    if kind == "classes":
+        return class_list(value, page_of)
+    if kind == "words":
+        words = "\n".join(f"<div><dt>{text(word)}</dt><dd>{text(meaning)}</dd></div>" for word, meaning in value)
+        return f'<dl class="words">\n{words}\n</dl>'
+    if kind == "list":
+        return "<ol>\n" + "\n".join(f"<li>{text(line)}</li>" for line in value) + "\n</ol>"
+    return block_html(block, {})
+
+
+def introduction_page(pages):
+    files = {number: page["file"] for page in pages for number in page["numbers"]}
+
+    def page_of(number):
+        if number not in files:
+            raise BuildError(f"The introduction mentions Class {number}, which is not in the links file")
+        return files[number]
+
+    sections = []
+    for kind, *parts in introduction.BLOCKS:
+        if kind == "h":
+            heading, anchor = parts
+            sections.append(f'<section id="{anchor}">\n<h2>{text(heading)}</h2>')
+        else:
+            sections[-1] += "\n" + introduction_block((kind, *parts), page_of)
+    content = link_classes("\n</section>\n".join(sections) + "\n</section>", page_of)
+
+    first = pages[0]
+    body = f"""<header class="page-head">
+{hebrew(title_he(pages), extra=" title-he")}
+<h1>{text(introduction.TITLE)}</h1>
+<p class="subtitle">{text(introduction.SUBTITLE)}</p>
+</header>
+<div class="introduction">
+{introduction.arrowheads()}
+{content}
+</div>
+<p class="download"><a class="button" href="pdfs/{quote(introduction.PDF)}" download>Download this introduction as a PDF</a></p>
+<nav class="steps" aria-label="Next">
+{link(first["file"], f"<small>Next</small>{first['label']}", ' class="following"')}
+</nav>
+<footer>{PRINTED_IN}</footer>"""
+    return layout(introduction.TITLE, body, pages, "introduction.html")
+
+
 def welcome_page(pages):
     first = pages[0]
     body = f"""<header class="page-head">
@@ -526,13 +627,14 @@ def welcome_page(pages):
 <p class="subtitle">A maamar of the Mitteler Rebbe, learned with Rabbi YY Jacobson</p>
 <div class="links start">
 {link(first["file"], f"Start with {first['label']}", ' class="button main"')}
+{link("introduction.html", "Read the introduction", ' class="button"')}
 {link("maamar.html", "Read the full maamar", ' class="button"')}
 </div>
 </header>
 <div class="welcome">
 <section class="notice">
 <h2>AI DISCLAIMER</h2>
-<p>The Hebrew text of the maamar, the nekudos, the English translation and the class summaries were made with the help of AI. Sources were found through {new_tab("https://bereishes.com/", "bereishes.com")}, {new_tab("https://chabad.ai/", "chabad.ai")}, {new_tab("https://www.sefaria.org/", "Sefaria")}, {new_tab("https://www.chabad.org/", "chabad.org")} and {new_tab("https://chabadlibrary.org/", "chabadlibrary.org")}. There may be mistakes, so please check everything here against {original("the original printed maamar")}, the sources and the classes themselves before relying on it or quoting it.</p>
+<p>The Hebrew text of the maamar, the nekudos, the English translation, the introduction and the class summaries were made with the help of AI. Sources were found through {new_tab("https://bereishes.com/", "bereishes.com")}, {new_tab("https://chabad.ai/", "chabad.ai")}, {new_tab("https://www.sefaria.org/", "Sefaria")}, {new_tab("https://www.chabad.org/", "chabad.org")} and {new_tab("https://chabadlibrary.org/", "chabadlibrary.org")}. There may be mistakes, so please check everything here against {original("the original printed maamar")}, the sources and the classes themselves before relying on it or quoting it.</p>
 </section>
 <section class="notice">
 <h2>Draft for review</h2>
@@ -544,6 +646,7 @@ def welcome_page(pages):
 <p>Rabbi YY Jacobson taught the maamar in a series of classes on {new_tab("https://www.theyeshiva.net/", "TheYeshiva.net")} in November and December 2026. The last two, {link("class-20.html", "Class 20")} and {link("class-21.html", "Class 21")}, go through the whole maamar again. This site goes along with them, so that you can learn the text itself, review a class, or catch up on one you missed.</p>
 <h2>What is here</h2>
 <ul>
+<li><strong>{link("introduction.html", "An introduction")}</strong> to the whole maamar, with a map of it and a short description of every class.</li>
 <li><strong>{link("maamar.html", "The full maamar")}</strong>, in Hebrew with nekudos and in English. You can show both, or only one.</li>
 <li><strong>{original("The original printed maamar")}</strong>, a scan of the 16 pages from Maamarei Admur HaEmtzai, Kuntreisim, to check the text against.</li>
 <li><strong>A page for each class.</strong> Each passage of the maamar is followed by its explanation, summarized from the class, with the sources quoted. You can also watch or listen to the class there, and download the write-up as a PDF to print.</li>
@@ -565,7 +668,7 @@ def welcome_page(pages):
 
 def write_site(pages):
     # Make every page first, so that a problem leaves the old site as it was.
-    output = {"index.html": welcome_page(pages), "maamar.html": maamar_page(pages)}
+    output = {"introduction.html": introduction_page(pages), "index.html": welcome_page(pages), "maamar.html": maamar_page(pages)}
     output |= {page["file"]: class_page(i, pages) for i, page in enumerate(pages)}
 
     # .nojekyll tells GitHub Pages to serve the files as they are. It also marks
@@ -585,7 +688,8 @@ def write_site(pages):
         if page["data"]:
             name = page["data"]["file_name"]
             shutil.copyfile(PDFS / name, DOCS / "pdfs" / name)
-    shutil.copyfile(PDFS / ORIGINAL_PDF, DOCS / "pdfs" / ORIGINAL_PDF)
+    for name in (introduction.PDF, ORIGINAL_PDF):
+        shutil.copyfile(PDFS / name, DOCS / "pdfs" / name)
     without = [page["label"] for page in pages if not page["data"]]
     print(f"Built {len(output)} pages in docs/. No write-up yet: {', '.join(without) or 'none'}")
 

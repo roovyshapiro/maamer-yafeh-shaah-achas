@@ -188,6 +188,54 @@ footer { color: var(--soft); font-size: 0.82rem; margin-top: 2rem; }
 .notice { background: var(--cream); border: 2px solid var(--olive); margin: 0 0 1.2rem; padding: 1rem 1.2rem 0.4rem; }
 .notice h2 { margin-top: 0; }
 
+/* ---------- Introduction ---------- */
+
+.introduction h2 { font-size: 1.35rem; margin-top: 2.3rem; }
+.introduction .maamar { margin: 1.1rem calc(-1 * var(--band)); }
+.introduction .maamar .he { font-size: 1.22em; }
+
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 0.7rem; margin: 0.7rem 0; }
+.card { background: var(--cream); border-radius: 5px; padding: 0.7rem 0.9rem; line-height: 1.4; }
+.card p { margin: 0; }
+.question { font-weight: 600; }
+.where { color: #2c5270; font-weight: 600; }
+
+.figure { margin: 1.2rem 0; }
+.figure svg { display: block; width: 100%; height: auto; }
+.two { display: flex; justify-content: space-between; }
+.two svg { width: 48.6%; }
+.scroll { overflow-x: auto; }
+.wide svg { min-width: 640px; }
+.figure text { font-family: inherit; }
+.figure text a, .figure a text:first-of-type { text-decoration: underline; text-underline-offset: 0.15em; }
+.figure a[aria-label] text, .figure a.range text { text-decoration: none; }
+.figure a:hover rect { stroke-width: 2.4; }
+.figure a[aria-label]:hover rect { opacity: 0.8; }
+
+.introduction tbody th { color: var(--soft); font-weight: 600; width: 24%; }
+.introduction thead th { color: #9a4a2e; font-weight: 600; }
+
+.part h3, .number { color: var(--part); }
+.part h3 { font-size: 1.15rem; margin-top: 1.4rem; }
+.entry { display: grid; grid-template-columns: 3.6rem minmax(0, 1fr); margin: 0.6rem 0 0.9rem; }
+.number { font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
+.entry-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0 0.8rem; }
+.entry-head strong { font-weight: 600; }
+.entry-head span { color: var(--soft); font-size: 0.85rem; white-space: nowrap; }
+.entry p { margin: 0; line-height: 1.42; }
+.entry em { color: var(--soft); }
+
+.words { margin: 0.6rem 0 1.4rem; line-height: 1.4; }
+.words div { display: grid; grid-template-columns: 24% minmax(0, 1fr); gap: 0 0.8rem; border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
+.words dt { font-weight: 600; }
+.words dd { margin: 0; }
+.introduction ol { margin: 0; padding-left: 1.4rem; }
+.introduction li { margin-bottom: 0.25rem; }
+
+@media (max-width: 44rem) {
+  .wide::before { content: "Swipe sideways to see the whole diagram"; display: block; color: var(--soft); font-size: 0.85rem; font-style: italic; margin-bottom: 0.3rem; }
+}
+
 /* ---------- The full maamar ---------- */
 
 .view { display: inline-flex; border: 1px solid var(--olive); border-radius: 3px; margin: 0.8rem 0 0; padding: 0; }
@@ -327,6 +375,14 @@ main:has(#view-en:checked) .full-text .pair > .he { display: none; }
   .pair > .he { margin-bottom: 0.35rem; }
   .maamar .pair + .pair { margin-top: 1.3rem; }
 
+  .cards { grid-template-columns: 1fr; }
+  .two { display: block; }
+  .two svg { width: 100%; }
+  .two svg + svg { margin-top: 0.7rem; }
+  .entry { grid-template-columns: 3.1rem minmax(0, 1fr); }
+  .entry-head, .words div { display: block; }
+  .entry-head span { display: block; }
+
   /* Each chart row becomes its own small group */
   table, tbody, tr, tbody th, td { display: block; }
   thead { position: absolute; left: -999rem; }
@@ -346,7 +402,12 @@ main:has(#view-en:checked) .full-text .pair > .he { display: none; }
   .sefaria { text-decoration: none; }
   main { max-width: none; padding: 0; }
   .maamar { margin: 1rem 0; padding: 0.7rem; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .pair, tr, h2, h3 { break-inside: avoid; }
+  .pair, tr, h2, h3, .card, .figure, .entry, .words div { break-inside: avoid; }
+  .card { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .figure { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .scroll { overflow: visible; }
+  .wide svg { min-width: 0; }
+  .wide::before { content: none; }
   h2, h3, .lead, .reference { break-after: avoid; }
   p { orphans: 2; widows: 2; }
 }
